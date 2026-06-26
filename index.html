@@ -20,21 +20,20 @@
     @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
     :root{--blue:#0b8ff0;--blue-dark:#0874c7;--ink:#07111f;--muted:#526071;--line:#d8e2ee;--bg:#f3f7fb;--white:#fff}
     *{box-sizing:border-box}
-    html,body{margin:0;min-height:100%;font-family:"Pretendard","Noto Sans KR","Malgun Gothic",Arial,sans-serif;color:var(--ink);background:var(--bg);letter-spacing:0;word-break:keep-all}
+    html,body{margin:0;min-height:100%;font-family:"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);background:var(--bg);letter-spacing:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;word-break:keep-all;overflow-wrap:break-word}
     body{display:grid;place-items:center;padding:28px 16px}
     .card{width:min(100%,520px);padding:34px 32px 28px;border:1px solid var(--line);border-radius:22px;background:var(--white);box-shadow:0 20px 55px rgba(15,23,42,.09)}
-    .logo{display:block;width:min(100%,430px);height:auto;margin:0 0 30px}
+    .logo{display:block;width:min(50%,215px);height:auto;margin:0 0 30px}
     h1{margin:0 0 14px;font-size:34px;line-height:1.18;font-weight:900;color:#071a3d}
     .lead{margin:0 0 28px;color:var(--muted);font-size:16px;line-height:1.7}
     .actions{display:grid;gap:12px;margin:0 0 22px}
-    .download{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 18px;border-radius:9px;background:var(--blue);color:#fff;font-size:16px;font-weight:850;text-decoration:none;box-shadow:0 10px 22px rgba(11,143,240,.22);transition:background-color .16s ease,transform .16s ease}
-    .download:hover{background:var(--blue-dark);transform:translateY(-1px)}
+    .download{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;border:1px solid transparent;border-radius:8px;background:var(--blue);color:#fff;font-size:16px;font-weight:800;text-decoration:none;transform:translateY(0);transition:transform .16s ease,background-color .16s ease,border-color .16s ease,box-shadow .16s ease}
+    .download:hover{background:var(--blue-dark);transform:translateY(-2px)}
     .download:active{transform:translateY(0)}
     .note{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
     .version{margin-top:18px;font-size:13px;color:#66758a}
-    .status{display:inline-flex;align-items:center;min-height:26px;padding:0 9px;margin-top:10px;border-radius:999px;background:#edf7ff;color:#0874c7;font-size:12px;font-weight:750}
     footer{margin-top:24px;color:#8c98a8;font-size:12px;text-align:center}
-    @media(max-width:520px){body{padding:0;background:#fff;place-items:start center}.card{min-height:100vh;border:0;border-radius:0;box-shadow:none;padding:30px 24px}.logo{width:100%;max-width:360px}h1{font-size:30px}.lead{font-size:15px}.download{min-height:54px}}
+    @media(max-width:520px){body{padding:0;background:#fff;place-items:start center}.card{min-height:100vh;border:0;border-radius:0;box-shadow:none;padding:30px 24px}.logo{width:50%;max-width:180px}h1{font-size:30px}.lead{font-size:15px}.download{min-height:52px}}
   </style>
 </head>
 <body>
@@ -47,14 +46,12 @@
     </div>
     <p class="note">구매 후 발급받은 라이선스키를 앱 첫 실행 시 입력하시면 사용할 수 있습니다.</p>
     <p class="version" id="latestVersionText">현재 최신 버전: 확인 중</p>
-    <span class="status" id="releaseStatus">GitHub 최신 릴리즈 확인 중</span>
     <footer>© 2026 디자인하는삼촌</footer>
   </main>
   <script>
     (() => {
       const button = document.getElementById("apkDownloadButton");
       const versionText = document.getElementById("latestVersionText");
-      const releaseStatus = document.getElementById("releaseStatus");
       const fallbackVersion = "3.0.43";
       const fallbackUrl = "https://github.com/zumurf-ux/ingunbiseo-download/releases/latest";
       const releaseApiUrl = "https://api.github.com/repos/zumurf-ux/ingunbiseo-download/releases/latest";
@@ -79,11 +76,9 @@
           const latestVersion = extractLatestVersion(release, apk);
           if (apk && apk.browser_download_url) button.href = apk.browser_download_url;
           if (versionText) versionText.textContent = latestVersion ? "현재 최신 버전: " + latestVersion : "현재 최신 버전: " + fallbackVersion;
-          if (releaseStatus) releaseStatus.textContent = apk ? "최신 설치 파일 연결 완료" : "최신 릴리즈 페이지로 연결됩니다";
         } catch (error) {
           button.href = fallbackUrl;
           if (versionText) versionText.textContent = "현재 최신 버전: " + fallbackVersion;
-          if (releaseStatus) releaseStatus.textContent = "최신 릴리즈 페이지로 연결됩니다";
         }
       }
 
