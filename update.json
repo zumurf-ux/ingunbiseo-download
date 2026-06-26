@@ -1,0 +1,9 @@
+{
+  "appId": "ingunbiseo",
+  "appName": "인건비서",
+  "fallbackVersion": "3.0.43",
+  "releaseApiUrl": "https://api.github.com/repos/zumurf-ux/ingunbiseo-download/releases/latest",
+  "releaseUrl": "https://github.com/zumurf-ux/ingunbiseo-download/releases/latest",
+  "downloadPageUrl": "https://ingunbiseo.thedesignuncle.com/",
+  "updatedAt": "2026-06-26"
+}
