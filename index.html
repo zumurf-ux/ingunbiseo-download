@@ -9,11 +9,11 @@
   {
     "appId": "ingunbiseo",
     "appName": "인건비서",
-    "fallbackVersion": "3.0.43",
+    "fallbackVersion": "3.0.67",
     "releaseApiUrl": "https://api.github.com/repos/zumurf-ux/ingunbiseo-download/releases/latest",
     "releaseUrl": "https://github.com/zumurf-ux/ingunbiseo-download/releases/latest",
     "downloadPageUrl": "https://ingunbiseo.thedesignuncle.com/",
-    "updatedAt": "2026-06-26"
+    "updatedAt": "2026-06-27"
   }
   </script>
   <style>
@@ -27,13 +27,15 @@
     h1{margin:0 0 14px;font-size:34px;line-height:1.18;font-weight:900;color:#071a3d}
     .lead{margin:0 0 28px;color:var(--muted);font-size:16px;line-height:1.7}
     .actions{display:grid;gap:12px;margin:0 0 22px}
-    .download{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;border:1px solid transparent;border-radius:8px;background:var(--blue);color:#fff;font-size:16px;font-weight:800;text-decoration:none;transform:translateY(0);transition:transform .16s ease,background-color .16s ease,border-color .16s ease,box-shadow .16s ease}
-    .download:hover{background:var(--blue-dark);transform:translateY(-2px)}
-    .download:active{transform:translateY(0)}
+    .download,.manual-button{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;border-radius:8px;font-size:16px;font-weight:800;text-decoration:none}
+    .download{border:1px solid transparent;background:var(--blue);color:#fff;transition:background-color .16s ease}
+    .download:hover{background:var(--blue-dark)}
+    .manual-button{border:1px solid var(--line);background:#fff;color:#07111f;transition:background-color .16s ease,border-color .16s ease}
+    .manual-button:hover{background:#f7fbff;border-color:#bcd8f5}
     .note{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
     .version{margin-top:18px;font-size:13px;color:#66758a}
     footer{margin-top:24px;color:#8c98a8;font-size:12px;text-align:center}
-    @media(max-width:520px){body{padding:0;background:#fff;place-items:start center}.card{min-height:100vh;border:0;border-radius:0;box-shadow:none;padding:30px 24px}.logo{width:50%;max-width:180px}h1{font-size:30px}.lead{font-size:15px}.download{min-height:52px}}
+    @media(max-width:520px){body{padding:0;background:#fff;place-items:start center}.card{min-height:100vh;border:0;border-radius:0;box-shadow:none;padding:30px 24px}.logo{width:50%;max-width:180px}h1{font-size:30px}.lead{font-size:15px}.download,.manual-button{min-height:52px}}
   </style>
 </head>
 <body>
@@ -43,6 +45,7 @@
     <p class="lead">근무시간부터 급여 정산까지 한 번에 관리하세요.</p>
     <div class="actions">
       <a id="apkDownloadButton" class="download" href="https://github.com/zumurf-ux/ingunbiseo-download/releases/latest">인건비서 설치 파일(APK) 다운로드</a>
+      <a class="manual-button" href="manual.html">사용자 매뉴얼</a>
     </div>
     <p class="note">구매 후 발급받은 라이선스키를 앱 첫 실행 시 입력하시면 사용할 수 있습니다.</p>
     <p class="version" id="latestVersionText">현재 최신 버전: 확인 중</p>
@@ -52,7 +55,7 @@
     (() => {
       const button = document.getElementById("apkDownloadButton");
       const versionText = document.getElementById("latestVersionText");
-      const fallbackVersion = "3.0.43";
+      const fallbackVersion = "3.0.67";
       const fallbackUrl = "https://github.com/zumurf-ux/ingunbiseo-download/releases/latest";
       const releaseApiUrl = "https://api.github.com/repos/zumurf-ux/ingunbiseo-download/releases/latest";
 
